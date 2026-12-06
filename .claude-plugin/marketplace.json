@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "nvclab-docker-skills",
+  "description": "Modular AI agent skills for modern Docker, BuildKit, Distroless, GitHub Actions CI, and Docker AI.",
+  "owner": {
+    "name": "NvcLab",
+    "url": "https://github.com/NvcLab"
+  },
+  "plugins": [
+    {
+      "name": "docker-skills",
+      "description": "Six focused skills covering Dockerfile best practices, multi-stage & Distroless hardening, BuildKit secrets, build cache optimization, GitHub Actions CI, and Docker AI.",
+      "source": "./",
+      "category": "devops"
+    }
+  ]
+}

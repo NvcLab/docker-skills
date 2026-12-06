@@ -1,0 +1,20 @@
+{
+  "name": "docker-skills",
+  "version": "1.0.0",
+  "description": "Modular AI agent skills for Dockerfiles, multi-stage & Distroless builds, BuildKit secrets and caching, GitHub Actions CI, and Docker AI tools.",
+  "author": {
+    "name": "NvcLab",
+    "url": "https://github.com/NvcLab"
+  },
+  "homepage": "https://github.com/NvcLab/docker-skills",
+  "repository": "https://github.com/NvcLab/docker-skills",
+  "license": "MIT",
+  "keywords": [
+    "docker",
+    "dockerfile",
+    "buildkit",
+    "distroless",
+    "github-actions",
+    "containers"
+  ]
+}

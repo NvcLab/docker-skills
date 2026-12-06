@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "docker-skills",
+  "displayName": "Docker Skills",
+  "version": "1.0.0",
+  "description": "Modular AI agent skills for Dockerfiles, multi-stage & Distroless builds, BuildKit secrets and caching, GitHub Actions CI, and Docker AI tools.",
+  "suggestedPrompts": [
+    "Review and harden this Dockerfile using multi-stage builds and Distroless",
+    "Optimize our BuildKit cache mounts and GitHub Actions Docker workflow",
+    "Fix secret handling in this Dockerfile so credentials never leak into image layers"
+  ],
+  "category": "DevOps",
+  "author": {
+    "name": "NvcLab",
+    "url": "https://github.com/NvcLab"
+  },
+  "homepage": "https://github.com/NvcLab/docker-skills",
+  "repository": "https://github.com/NvcLab/docker-skills",
+  "license": "MIT",
+  "keywords": [
+    "docker",
+    "dockerfile",
+    "buildkit",
+    "distroless",
+    "multi-stage",
+    "github-actions",
+    "containers",
+    "docker-ai",
+    "skills"
+  ]
+}
