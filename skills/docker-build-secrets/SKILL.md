@@ -51,6 +51,8 @@ In `docker-bake.hcl`: `secret = ["id=npmrc,src=${HOME}/.npmrc"]`.
 Forwards the host SSH agent socket (`--ssh default`, using `$SSH_AUTH_SOCK`) so private keys never touch the container.
 
 ```dockerfile
+# For hardened builds, prefer committing verified SSH host keys (e.g. from https://api.github.com/meta)
+# rather than running ssh-keyscan at build time (which is vulnerable to TOFU/MITM).
 RUN mkdir -p -m 0700 ~/.ssh && ssh-keyscan github.com >> ~/.ssh/known_hosts
 RUN --mount=type=ssh git clone git@github.com:org/private-repo.git /src
 ```

@@ -2,7 +2,7 @@
 
 Modular, open-standard AI agent skills grounded in official [Docker](https://docs.docker.com/) and [Google Distroless](https://github.com/GoogleContainerTools/distroless) documentation.
 
-Instead of one bloated prompt, the collection is split into **six focused skills** with progressive-disclosure `references/` files so AI coding agents load only the exact guidance needed for the task.
+Instead of one bloated prompt, the collection is split into **seven focused skills** with progressive-disclosure `references/` files so AI coding agents load only the exact guidance needed for the task.
 
 ## Included Skills
 
@@ -12,6 +12,7 @@ Instead of one bloated prompt, the collection is split into **six focused skills
 | [`docker-multistage-distroless`](skills/docker-multistage-distroless/SKILL.md) | Named multi-stage builds, `--target`, `$BUILDPLATFORM` cross-compilation, `scratch` vs Google Distroless `-debian13` (`:nonroot`, `:debug`), Cosign verification | [distroless-images.md](skills/docker-multistage-distroless/references/distroless-images.md) |
 | [`docker-build-secrets`](skills/docker-build-secrets/SKILL.md) | `RUN --mount=type=secret`, `RUN --mount=type=ssh`, `GIT_AUTH_TOKEN`/`GIT_AUTH_HEADER` (GitHub & GitLab), `HTTP_AUTH_TOKEN_*`, preventing `ARG`/`ENV` leaks | — |
 | [`docker-build-cache`](skills/docker-build-cache/SKILL.md) | BuildKit invalidation rules, `--mount=type=bind` vs `--mount=type=cache`, `COPY --link`, external backends (`gha`, `registry`, `local`, `inline`, `s3`, `azblob`), `mode=min\|max` | [cache-mounts-by-ecosystem.md](skills/docker-build-cache/references/cache-mounts-by-ecosystem.md) |
+| [`docker-compose`](skills/docker-compose/SKILL.md) | Modern `compose.yaml`, `healthcheck` + `depends_on` ordering, `develop.watch`, isolated networks, named volumes, Compose `secrets:`, `profiles:`, stack debugging | [compose-patterns.md](skills/docker-compose/references/compose-patterns.md) |
 | [`docker-ci-github-actions`](skills/docker-ci-github-actions/SKILL.md) | Docker GitHub Builder (`@v1`) vs individual actions (`build-push-action@v7`, `metadata-action@v6`), Cache API v2, read-only event traps, multi-platform, `provenance` & `sbom` | [github-actions-workflows.md](skills/docker-ci-github-actions/references/github-actions-workflows.md) |
 | [`docker-ai-ecosystem`](skills/docker-ai-ecosystem/SKILL.md) | Docker Model Runner (`docker model`), Docker Sandboxes (`sbx`) & AI Governance, Docker Agent (`docker agent`), MCP Catalog & Gateway, Gordon (`docker ai`), Docker Offload | — |
 
@@ -21,7 +22,7 @@ Instead of one bloated prompt, the collection is split into **six focused skills
 
 ### Universal CLI (`skills.sh` — works across Codex, Claude Code, Antigravity, Cursor, Gemini CLI, etc.)
 
-Install all 6 skills:
+Install all 7 skills:
 ```bash
 npx skills add NvcLab/docker-skills
 ```
@@ -97,6 +98,7 @@ All guidance is derived from and kept aligned with:
 - [GoogleContainerTools/distroless](https://github.com/GoogleContainerTools/distroless)
 - [Build Secrets](https://docs.docker.com/build/building/secrets/)
 - [Build Cache](https://docs.docker.com/build/cache/) & [Cache Optimization](https://docs.docker.com/build/cache/optimize/)
+- [Compose Specification](https://docs.docker.com/reference/compose-file/) & [Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/)
 - [Build with GitHub Actions](https://docs.docker.com/build/ci/github-actions/)
 - [Docker AI & Agents](https://docs.docker.com/c/ai/)
 

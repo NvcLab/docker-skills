@@ -46,7 +46,7 @@ on:
 permissions:
   contents: read
   packages: write
-  id-token: write
+  # Add `id-token: write` only if signing images with Cosign/OIDC
 
 jobs:
   build:
@@ -91,8 +91,8 @@ jobs:
           annotations: ${{ steps.meta.outputs.annotations }}
           cache-from: type=gha
           cache-to: type=gha,mode=max,ignore-error=true
-          provenance: mode=max
-          sbom: true
+          provenance: ${{ github.event_name != 'pull_request' && 'mode=max' || 'false' }}
+          sbom: ${{ github.event_name != 'pull_request' }}
 ```
 
 ## 3. Passing Secrets Safely in `build-push-action@v7`

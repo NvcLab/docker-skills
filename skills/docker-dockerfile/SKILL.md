@@ -20,6 +20,7 @@ For specialized concerns, load the sibling skill:
 - Multi-stage layouts and Distroless/scratch runtimes → `docker-multistage-distroless`
 - Build-time credentials, SSH, or private Git/HTTP fetches → `docker-build-secrets`
 - BuildKit cache mounts and external cache backends → `docker-build-cache`
+- Multi-container local dev, networks, volumes, and `compose.yaml` → `docker-compose`
 - GitHub Actions container workflows → `docker-ci-github-actions`
 
 ## Core Rules
@@ -44,9 +45,12 @@ For specialized concerns, load the sibling skill:
    - `/bin/sh` on Debian/Ubuntu is `dash`, which does **not** support `set -o pipefail`. For piped `RUN` commands, use `SHELL ["/bin/bash", "-o", "pipefail", "-c"]` or exec-form `RUN ["/bin/bash", "-c", "set -o pipefail && ..."]`.
 
 5. **Run as non-root safely**:
-   - Create a deterministic system user with `--no-log-init` to avoid the Go `archive/tar` sparse-file bloat bug on large UIDs (`adduser` does not support this flag):
+   - Create a deterministic system user with `--no-log-init` on Debian/Ubuntu/RHEL to avoid the Go `archive/tar` sparse-file bloat bug on large UIDs (`adduser` on Alpine does not support or need this flag):
      ```dockerfile
+     # Debian / Ubuntu / RHEL (shadow)
      RUN groupadd -r -g 10001 app && useradd --no-log-init -r -u 10001 -g app app
+     # Alpine (BusyBox)
+     RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app
      ```
    - Never use `sudo` inside containers (breaks TTY/signal forwarding); use `gosu` + `exec` if dropping privileges in an entrypoint script.
    - Note: `USER app:app` drops supplementary groups.
@@ -58,6 +62,8 @@ For specialized concerns, load the sibling skill:
    - Prefer `ADD --checksum=sha256:<hex> <url> <dest>` over `curl | tar` for verified remote downloads.
 
 7. **Always maintain `.dockerignore`**: exclude `.git`, `node_modules`, `.venv`, build outputs, docs, and local secrets to shrink context transfer and prevent unnecessary cache invalidation.
+
+8. **Lint & scan before shipping**: run `docker build --check .` (BuildKit lint) or `hadolint Dockerfile` on syntax, and scan built images with `docker scout cves <image>` or `trivy image <image>` to catch OS/library CVEs and misconfigurations early.
 
 ## Quick Reference
 

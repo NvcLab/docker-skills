@@ -59,9 +59,10 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 ## Rust (`cargo`)
 
-Use a single `CARGO_HOME` cache mount so Cargo's internal lock coordinates concurrent builds without overwriting `.cargo/config.toml`, and copy the compiled binary out of the cached `target/` directory:
+Set `WORKDIR /app` so the bind mount and `/app/target` cache mount align, use a single `CARGO_HOME` cache mount so Cargo's internal lock coordinates concurrent builds without overwriting `.cargo/config.toml`, and copy the compiled binary out of the cached `target/` directory:
 
 ```dockerfile
+WORKDIR /app
 ENV CARGO_HOME=/var/cache/cargo
 RUN --mount=type=bind,target=. \
     --mount=type=cache,target=/var/cache/cargo \
@@ -76,9 +77,14 @@ RUN --mount=type=bind,target=. \
 # .NET NuGet
 RUN --mount=type=cache,target=/root/.nuget/packages dotnet restore
 
-# PHP Composer
-RUN --mount=type=cache,target=/tmp/cache composer install --no-dev --no-interaction
+# PHP Composer (set COMPOSER_CACHE_DIR explicitly so the mount is used regardless of HOME/XDG)
+RUN --mount=type=cache,target=/tmp/composer-cache \
+    COMPOSER_CACHE_DIR=/tmp/composer-cache \
+    composer install --no-dev --no-interaction --prefer-dist
 
-# Ruby Bundler
-RUN --mount=type=cache,target=/root/.gem bundle install
+# Ruby Bundler (install into a cached staging path, then copy into GEM_HOME so gems persist in the layer)
+RUN --mount=type=cache,target=/tmp/bundle-cache \
+    BUNDLE_PATH=/tmp/bundle-cache bundle install \
+    && mkdir -p /usr/local/bundle \
+    && cp -a /tmp/bundle-cache/. /usr/local/bundle/
 ```

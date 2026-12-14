@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "docker-skills",
-      "description": "Six focused skills covering Dockerfile best practices, multi-stage & Distroless hardening, BuildKit secrets, build cache optimization, GitHub Actions CI, and Docker AI.",
+      "description": "Seven focused skills covering Dockerfile best practices, multi-stage & Distroless hardening, BuildKit secrets, build cache optimization, Docker Compose, GitHub Actions CI, and Docker AI.",
       "source": "./",
       "category": "devops"
     }

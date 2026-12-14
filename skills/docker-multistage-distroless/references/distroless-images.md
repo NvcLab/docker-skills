@@ -55,6 +55,7 @@ COPY src/ ./src/
 
 FROM gcr.io/distroless/nodejs22-debian13:nonroot AS runtime
 WORKDIR /app
+COPY --from=build --link /app/package.json ./package.json
 COPY --from=build --link /app/node_modules ./node_modules
 COPY --from=build --link /app/src ./src
 CMD ["src/index.js"]
@@ -62,23 +63,23 @@ CMD ["src/index.js"]
 
 ### Python 3.13 (`python:3.13-slim-trixie` → `python3-debian13:nonroot`)
 
-Match Debian 13 (trixie) and Python 3.13 in the builder so C-extension wheels match `python3-debian13` ABI:
+Match Debian 13 (trixie) and Python 3.13 in the builder so C-extension wheels match `python3-debian13` ABI.
+
+> **Venv symlink gotcha:** `python:3.13-slim-trixie` installs Python at `/usr/local/bin/python3`, whereas `gcr.io/distroless/python3-debian13` uses Debian's `/usr/bin/python3`. Copying a `venv` built in `python:3.13-slim-trixie` leaves `/opt/venv/bin/python` as a broken symlink, so console scripts (`uvicorn`, `gunicorn`) fail unless invoked via `python -m <module>` (or built with Debian's `/usr/bin/python3` on `debian:trixie-slim`). Installing directly into `--target /opt/site-packages` avoids dangling symlinks altogether:
 
 ```dockerfile
 # syntax=docker/dockerfile:1
 FROM python:3.13-slim-trixie AS build
 WORKDIR /app
-RUN python -m venv /opt/venv
-ENV PATH="/opt/venv/bin:$PATH"
 RUN --mount=type=cache,target=/root/.cache/pip \
     --mount=type=bind,source=requirements.txt,target=requirements.txt \
-    pip install --no-compile -r requirements.txt
+    pip install --no-compile --target=/opt/site-packages -r requirements.txt
 COPY app/ ./app/
 
 FROM gcr.io/distroless/python3-debian13:nonroot AS runtime
 WORKDIR /app
-ENV PATH="/opt/venv/bin:$PATH" PYTHONPATH="/opt/venv/lib/python3.13/site-packages"
-COPY --from=build --link /opt/venv /opt/venv
+ENV PYTHONPATH="/opt/site-packages"
+COPY --from=build --link /opt/site-packages /opt/site-packages
 COPY --from=build --link /app/app ./app
 CMD ["-m", "app"]
 ```
